@@ -744,7 +744,7 @@ function netBanner(on){let b=document.getElementById('nb');if(!b){b=document.cre
 function netFinish(){const e=document.getElementById('net');if(e)e.remove();ROOM=NET.code();try{history.replaceState(null,'','#'+ROOM)}catch(x){}
 db=NET.db;uid=UID;NET.onState(s=>netBanner(s=='off'));
 if(NET.isHost()){const wl=async()=>{try{await navigator.wakeLock.request('screen')}catch(e){}};wl();document.addEventListener('visibilitychange',()=>{if(document.visibilityState=='visible')wl()})}
-db.doc('players/'+uid).onSnapshot(s=>{me=s.exists?s.data():null;render()});
+let rest=0;db.doc('players/'+uid).onSnapshot(s=>{if(s.exists){me=s.data();ls('hdm_me',JSON.stringify(me))}else{me=null;const bk=ls('hdm_me');if(bk&&!rest){rest=1;try{db.doc('players/'+uid).set(JSON.parse(bk))}catch(e){}}}render()});
 const ld={};for(let k=1;k<=TNUM;k++)db.doc('table/t'+k).onSnapshot(s=>{TB[k]=s.exists?s.data():null;ld[k]=1;if(k==tid)G=TB[k];if(Object.keys(ld).length>=TNUM)gl=1;render()});render()}
 function netInvite(){const u=shareU();netPanel('<p>'+nT('inv')+'</p><div style="font-size:30px;font-weight:900;letter-spacing:4px;color:#ffd95e;margin:6px 0">'+ROOM+'</div><div style="font-size:12px;word-break:break-all;opacity:.85;margin-bottom:10px">'+u+'</div><div class=act><button id=nCp>'+nT('cp')+'</button><button onclick="netFinish2()">'+nT('ent')+'</button></div><p style="font-size:12px;opacity:.9">'+nT('keep')+'</p>'+(location.protocol=='file:'?'<p style="font-size:12px;color:#ffb4a9">'+nT('fl')+'</p>':''));
 document.getElementById('nCp').onclick=()=>{try{navigator.clipboard.writeText(u);document.getElementById('nCp').textContent=nT('cpd')}catch(e){}if(navigator.share)navigator.share({url:u}).catch(()=>{})}}
