@@ -249,7 +249,7 @@ if(cnt[g[0]]==2)return[1,g[0],...ot(g[0]).slice(0,3)];
 return[0,...rs.slice(0,5)]}
 const cmp=(a,b)=>{for(let i=0;i<Math.max(a.length,b.length);i++){const d=(a[i]||0)-(b[i]||0);if(d)return d}return 0};
 const hname=s=>s[0]==0?T[lg].top(s[1]):s[0]==8&&s[1]==14?T[lg].H[9]:T[lg].H[s[0]];
-const PL=['pre','flop','turn','river'],AN=['Doran','Keria','Faker','에렌','미카사','Alien','범생이','괴물','암살자','린','공주'],BKT=15000,BKM=400,AIMAX=5000,MINB=20,AUTO=5000,TL=20000;
+const PL=['pre','flop','turn','river'],AN=['Doran','Keria','Faker','에렌','미카사','Alien','범생이','괴물','암살자','선생님','공주'],BKT=15000,BKM=400,AIMAX=5000,MINB=20,AUTO=5000,TL=20000;
 const Lx=(k,v,e)=>lg=='ko'?k:lg=='en'?e:v;let lg=ls('lg')||((navigator.language||'ko').slice(0,2)=='vi'?'vi':(navigator.language||'ko').slice(0,2)=='ko'?'ko':'en'),db,uid,ROOM='',me,G,nk=ls('nk')||'',sel=lg,av0=0,aiKey='';
 const t=k=>T[lg][k],clone=o=>JSON.parse(JSON.stringify(o)),save=g=>{if(!tid)return Promise.resolve();if(PL.includes(g.ph)||g.pause||g.S.length<2)g.nx=0;else{const mb=Math.max(0,...g.S.map(s=>s.bk||0));if(mb)g.nx=mb+AUTO;else if(!(g.nx>0))g.nx=Date.now()+AUTO}return db.doc('table/t'+tid).set(clone(g))};
 const newG=()=>({n:0,ph:'wait',S:[],B:[],D:[],btn:0,t:0,ai:0,mv:0}),seat=o=>Object.assign({b:0,tot:0,f:0,a:0,bk:0,rv:0},o);
